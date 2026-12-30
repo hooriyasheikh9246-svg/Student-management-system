@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <main class="main">
+      <header class="topbar">
+        <h1>Student Management System</h1>
+        <input id="topSearch" class="search-box" type="search" placeholder="Search name or ID..." />
+      </header>
+
+      <section class="toolbar">
+        <h2>Student List</h2>
+        <div class="filters">
+          <select id="statusFilter">
+            <option value="All">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+
+          <select id="courseFilter">
+            <option value="All">All Courses</option>
+          </select>
+
+          <button type="button" class="btn-primary" id="addStudentBtn">+ Add Student</button>
+        </div>
+      </section>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student</th>
+              <th>ID</th>
+              <th>Course</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Parent</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="studentRows"></tbody>
+        </table>
+      </div>
+
+      <p class="toast" id="toast"></p>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="studentModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add Student</h3>
+        <button type="button" class="close-btn" id="closeModalBtn">×</button>
+      </div>
+      <form id="studentForm">
+        <div class="form-grid">
+          <label>
+            Student Name
+            <input type="text" id="fieldName" required placeholder="e.g. Ayesha Khan" />
+          </label>
+          <label>
+            Student ID
+            <input type="text" id="fieldId" required placeholder="e.g. STU10020" />
+          </label>
+          <label>
+            Course
+            <select id="fieldCourse" required>
+              <option value="Web and App">Web and App</option>
+              <option value="Graphic Designing">Graphic Designing</option>
+              <option value="AI">AI</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="fieldStatus" required>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </label>
+          <label>
+            Email
+            <input type="email" id="fieldEmail" required placeholder="name@example.com" />
+          </label>
+          <label>
+            Phone
+            <input type="text" id="fieldPhone" required placeholder="+92 300 1234567" />
+          </label>
+          <label class="full-width">
+            Parent Name
+            <input type="text" id="fieldParent" required placeholder="Parent / Guardian Name" />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveBtn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
